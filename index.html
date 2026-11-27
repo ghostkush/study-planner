@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>My Study Planner</h1>
+    <form id="add-form">
+      <input id="task" placeholder="Assignment" required>
+      <button type="submit">Add</button>
+    </form>
+    <ul id="list"></ul>
+  </main>
+  <script>
+    const form = document.getElementById("add-form");
+    const list = document.getElementById("list");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = document.createElement("li");
+      item.innerHTML = '<input type="checkbox"> ' + document.getElementById("task").value;
+      list.appendChild(item);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
